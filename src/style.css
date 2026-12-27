@@ -7,3 +7,33 @@ html{scroll-padding-top:24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.community,.gallery,.planning{grid-template-columns:1fr;gap:28px}.community-copy{padding-top:0}.gallery-feature img{max-height:520px}.planning{gap:32px}.trip-form{padding:26px}.site-header nav a:not(.button){padding:5px 0}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.card{min-height:210px}.form-row{grid-template-columns:1fr;gap:0}.trip-form{padding:22px}.community-lead{font-size:20px}.planning-intro>p:not(.eyebrow),.community-copy p,.gallery-copy>p:not(.eyebrow){font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Warm earth theme */
+:root{--green:#183f3c;--deep:#202c2b;--gold:#f0c299;--cream:#fbfaf7}
+body{background:var(--cream)}
+.site-header,.site-header nav{background:#fff}
+.button{background:#a94329;color:#fff}
+.button:hover{background:#84321f;color:#fff}
+.hero{background:#143a38}
+.hero:before{background:linear-gradient(90deg,#143a38 0%,transparent 30%),url('/flyer.jpg') center 18%/cover no-repeat}
+.hero h1 span,.hero .eyebrow{color:#f0c299}
+.ribbon{background:#a94329;color:#fff}
+.eyebrow{color:#9a3d27}
+.experiences{background:#eef3f1}
+.card{background:#fff;border-color:#d4e0dc}
+.card:hover{border-color:#a94329}
+.card-category{background:#f8e8e0;color:#803621}
+.card a{color:#943c27}
+.card p,.section-head>p,.availability,.intro p:not(.eyebrow),.community-copy p,.gallery-copy>p:not(.eyebrow){color:#4c5e5a}
+.filters button{border-color:#aabdb7;color:#183f3c}
+.filters button:hover,.filters button.active{background:#183f3c;border-color:#183f3c;color:#fff}
+.community-values span{border-color:#c9d8d2}
+.gallery{background:#f7eeea}
+.planning{background:#183f3c}
+.planning .eyebrow{color:#f0c299}
+.planning-intro>p:not(.eyebrow){color:#e1ece8}
+.trip-form{color:#203d36}
+.trip-form input,.trip-form select,.trip-form textarea{border-color:#adbfba;color:#203d36}
+footer{background:#102e2d;color:#e2eeea}
+a:focus-visible,button:focus-visible,.trip-form input:focus-visible,.trip-form select:focus-visible,.trip-form textarea:focus-visible{outline-color:#b04d2f}
+@media(min-width:801px){.hero:before{background:linear-gradient(90deg,#143a38 0%,rgba(20,58,56,.9) 25%,rgba(20,58,56,.08) 72%),url('/flyer.jpg') center 18%/cover no-repeat}}
