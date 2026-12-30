@@ -1,0 +1,282 @@
+/* Experiences: an editorial guide that shares the homepage's warm palette. */
+.experiences {
+  background: #f3eee3;
+  color: #193b2c;
+}
+.experiences .section-head {
+  align-items: end;
+  gap: 32px;
+  margin-bottom: 34px;
+}
+.experiences .section-head h2 {
+  max-width: 710px;
+  margin: 0;
+  font-size: clamp(42px, 5.2vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.experiences .section-head > p {
+  max-width: 330px;
+  margin: 0 0 4px;
+  color: #405b4b;
+}
+.experiences .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.experiences .filters button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #879b8a;
+  border-radius: 0;
+  color: #193b2c;
+  font-weight: 700;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.experiences .filters button:hover,
+.experiences .filters button.active {
+  background: #193b2c;
+  border-color: #193b2c;
+  color: #fff;
+}
+.experiences .trip-ideas-bar {
+  position: static;
+  padding: 19px 24px;
+  margin: 0 0 35px;
+  border: 0;
+  border-left: 4px solid #b65a3b;
+  background: #e1d5bf;
+  box-shadow: none;
+}
+.experiences .trip-ideas-bar p { color: #405b4b; }
+.experiences .trip-ideas-bar.has-ideas { background: #d7e2d3; }
+.experiences .trip-ideas-actions .button { background: #193b2c; color: #fff; }
+.experiences .clear-ideas { color: #76321e; }
+
+/* A collage of supplied photographs gives the index a human scale. */
+.experiences .destination-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: stretch;
+  gap: 0;
+  margin: 0 0 clamp(70px, 9vw, 125px);
+  padding: 0;
+  background: #193b2c;
+  color: #fff;
+}
+.experiences .destination-guide-photographs {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 570px;
+  overflow: hidden;
+  background: #193b2c;
+}
+.experiences .destination-guide-photographs img,
+.experiences .destination-guide-photographs img:last-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  object-fit: cover;
+  transition: transform .65s ease;
+}
+.experiences .destination-guide-photographs:hover img { transform: scale(1.025); }
+.experiences .destination-guide-index {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(30px, 4.5vw, 72px);
+}
+.experiences .destination-guide-index .eyebrow { color: #efc18a; }
+.experiences .destination-guide-index h3 {
+  margin: 0 0 12px;
+  font-size: clamp(37px, 4vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.experiences .destination-guide-index > p:not(.eyebrow) {
+  margin: 0 0 25px;
+  color: #e1e9db;
+}
+.experiences .destination-links { border-top: 1px solid #ffffff65; }
+.experiences .destination-links a {
+  grid-template-columns: 34px 1fr 24px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 11px 0;
+  border-color: #ffffff65;
+  color: #fff;
+  transition: padding .2s ease, background-color .2s ease;
+}
+.experiences .destination-links a span:first-child,
+.experiences .destination-links a span:last-child { color: #f3ce9d; }
+.experiences .destination-links a:hover { padding-left: 8px; text-decoration: none; }
+
+/* Each place becomes a distinct panel, with legible experience cards alongside. */
+.experiences .destination-list {
+  display: grid;
+  gap: 18px;
+  counter-reset: destination;
+}
+.experiences .destination-group {
+  display: grid;
+  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.7fr);
+  align-items: stretch;
+  gap: 0;
+  scroll-margin-top: 110px;
+  counter-increment: destination;
+}
+.experiences .destination-heading {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 250px;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: clamp(26px, 3vw, 48px);
+  border: 0;
+  background: #d5a46c;
+  color: #193b2c;
+}
+.experiences .destination-group:nth-child(even) .destination-heading { background-color: #c5d0bc; }
+.experiences .destination-heading::before {
+  content: counter(destination, decimal-leading-zero) ' /';
+  display: block;
+  margin-bottom: auto;
+  padding-bottom: 32px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.experiences .destination-heading h3 {
+  margin: 0 0 12px;
+  font-size: clamp(33px, 3.5vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.experiences .destination-heading p {
+  max-width: 230px;
+  margin: 0;
+  color: #284938;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.experiences #destination-amboseli .destination-heading { background: #193b2c; color: #fff; }
+.experiences #destination-amboseli .destination-heading p { color: #e1e9db; }
+.experiences .destination-group .grid {
+  display: grid;
+  align-content: stretch;
+  padding: 4px clamp(22px, 3vw, 42px);
+  border: 0;
+  background: #fffdf8;
+}
+.experiences .destination-group .card,
+.experiences .destination-group .card:hover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px 24px;
+  padding: clamp(26px, 3vw, 38px) 0;
+  border-bottom: 1px solid #d8dfd2;
+}
+.experiences .destination-group .card:last-child { border-bottom: 0; }
+.experiences .destination-group .card-category {
+  grid-column: 1 / -1;
+  padding: 0;
+  color: #91412b;
+  font-size: 11px;
+}
+.experiences .destination-group .card h4 {
+  margin: 0 0 10px;
+  color: #193b2c;
+  font-size: clamp(24px, 2.1vw, 31px);
+  letter-spacing: -.025em;
+}
+.experiences .destination-group .card p { max-width: 560px; color: #405b4b; }
+.experiences .card-actions { gap: 13px; }
+.experiences .save-idea {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #193b2c;
+  background: transparent;
+  color: #193b2c;
+  transition: background-color .2s ease, color .2s ease;
+}
+.experiences .save-idea:hover,
+.experiences .save-idea[aria-pressed=true] { background: #193b2c; color: #fff; }
+.experiences .card-actions a { color: #843822; }
+.experiences .availability {
+  margin: 25px 0 0;
+  padding-left: 15px;
+  border-left: 3px solid #b65a3b;
+  color: #405b4b;
+}
+
+/* The stays have their own typographic treatment, without unverified photos. */
+.stay-choices { background: #d6a15f; color: #193b2c; }
+.stay-choices-heading h2 { max-width: 650px; font-size: clamp(42px, 5vw, 68px); letter-spacing: -.04em; line-height: 1.05; }
+.stay-choices-heading > p { color: #294638; }
+.stay-choices-grid { gap: 10px; }
+.stay-choices-grid article {
+  min-height: 290px;
+  padding: clamp(28px, 3.5vw, 50px);
+  border: 0;
+  background: #f7f3e9;
+}
+.stay-choices-grid article:nth-child(2) { background: #193b2c; color: #fff; }
+.stay-choices-grid article:nth-child(2) > span { color: #f3ce9d; }
+.stay-choices-grid article:nth-child(2) p { color: #e2eadf; }
+.stay-choices-grid article:nth-child(2) .textlink { color: #fff; border-color: #fff; }
+.stay-choices-grid h3 { max-width: 370px; font-size: clamp(31px, 3vw, 42px); line-height: 1.1; }
+
+.experiences :is(a, button):focus-visible,
+.stay-choices a:focus-visible { outline: 3px solid #b65a3b; outline-offset: 4px; }
+.destination-guide-index a:focus-visible,
+.stay-choices-grid article:nth-child(2) a:focus-visible { outline-color: #f3ce9d; }
+
+@media (max-width: 800px) {
+  .experiences .section-head { display: block; }
+  .experiences .section-head > p { margin-top: 20px; }
+  .experiences .destination-guide { grid-template-columns: 1fr; }
+  .experiences .destination-guide-photographs { min-height: 0; height: clamp(250px, 64vw, 410px); }
+  .experiences .destination-guide-photographs img,
+  .experiences .destination-guide-photographs img:last-child { height: 100%; aspect-ratio: auto; }
+  .experiences .destination-guide-index { padding: 34px 26px 38px; }
+  .experiences .destination-group { grid-template-columns: 1fr; scroll-margin-top: 90px; }
+  .experiences .destination-heading { min-height: 220px; }
+  .experiences .destination-heading::before { padding-bottom: 30px; }
+  .experiences .destination-group .card { grid-template-columns: minmax(0, 1fr) auto; }
+  .stay-choices-grid article { min-height: 240px; }
+}
+@media (max-width: 520px) {
+  .experiences .section-head h2 { font-size: clamp(39px, 10vw, 52px); }
+  .experiences .filters { gap: 7px; }
+  .experiences .filters button { padding: 9px 13px; }
+  .experiences .trip-ideas-bar { padding: 18px; }
+  .experiences .trip-ideas-actions { align-items: center; }
+  .experiences .destination-guide-index { padding: 30px 22px; }
+  .experiences .destination-heading { min-height: 200px; padding: 25px; }
+  .experiences .destination-heading::before { padding-bottom: 25px; }
+  .experiences .destination-group .grid { padding: 0 22px; }
+  .experiences .destination-group .card,
+  .experiences .destination-group .card:hover { grid-template-columns: 1fr; gap: 12px; padding: 26px 0; }
+  .experiences .destination-group .card-category { grid-column: auto; }
+  .experiences .card-actions { flex-direction: row; justify-content: space-between; gap: 15px; margin-top: 4px; }
+  .experiences .card-actions a { margin-left: auto; }
+  .stay-choices-grid article { min-height: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experiences .filters button,
+  .experiences .destination-guide-photographs img,
+  .experiences .destination-links a,
+  .experiences .save-idea { transition: none; }
+  .experiences .destination-guide-photographs:hover img { transform: none; }
+}
