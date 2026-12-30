@@ -144,7 +144,122 @@ function Gallery() {
     </dialog>
   </div>;
 }
-function Plan() { const [search] = useSearchParams(); const selected = search.get('experience') || ''; const initialIdeas = [...new Set(search.getAll('idea').filter(validIdea))]; const initial = (validIdea(selected) ? selected : initialIdeas[0]) || ''; const [ideas, setIdeas] = useState(initialIdeas); const [trip, setTrip] = useState({ experience: initial, date: '', guests: '', name: '', notes: '' }); useEffect(() => { setIdeas(initialIdeas); setTrip(current => ({ ...current, experience: initial })); }, [search.toString()]); const updateTrip = event => setTrip({ ...trip, [event.target.name]: event.target.value }); const sendEnquiry = event => { event.preventDefault(); const lines = ['Hello El-Shadai team, I would like to enquire about a trip with EL-SHADAI COMMUNITY TOURISM.', `Experience: ${trip.experience}`, `Preferred date: ${trip.date || 'Not decided'}`, `Number of people: ${trip.guests || 'Not decided'}`]; const additional = ideas.filter(name => name !== trip.experience); if (additional.length) lines.push(`Also interested in: ${additional.join(', ')}`); if (trip.name.trim()) lines.push(`Name: ${trip.name.trim()}`); if (trip.notes.trim()) lines.push(`Message: ${trip.notes.trim()}`); window.open(whatsapp(lines.join('\n')), '_blank', 'noopener,noreferrer'); }; return <div className="plan-page"><PageHeading eyebrow="Plan your visit" title="Let us help you plan." image="/images/gallery/photo-129.webp" imageAlt="Four people together outdoors">Tell us what you have in mind, and ask about availability, prices and arrangements.</PageHeading><section className="section planning"><div className="planning-intro"><p className="eyebrow">Get in touch</p><h2>Start a conversation.</h2><p>Choose an experience and share any details you already know. You will be able to review your message in WhatsApp before sending it.</p><ol className="planning-steps"><li><span>01</span><div><strong>Tell us your ideas</strong><p>Choose an experience and add any questions.</p></div></li><li><span>02</span><div><strong>Review your message</strong><p>Check the details in WhatsApp before you send.</p></div></li><li><span>03</span><div><strong>Plan together</strong><p>Discuss dates, prices and arrangements with our team.</p></div></li></ol><p className="planning-contact"><a href="https://share.google/FVopZ7Z6MjdITDSqE" target="_blank" rel="noopener noreferrer">View our Google listing</a></p><p className="planning-contact">Prefer to call? <a href="tel:+254797896694">+254 797 896 694</a></p><p className="planning-contact">Having trouble with the form? <a href={whatsapp("Hello El-Shadai team, I would like to ask about EL-SHADAI COMMUNITY TOURISM.")}>Open a WhatsApp chat with us</a>.</p></div><form className="trip-form" onSubmit={sendEnquiry}><label htmlFor="experience">Main experience <span aria-hidden="true">*</span></label><select id="experience" name="experience" value={trip.experience} onChange={updateTrip} required><option value="">Choose an experience</option>{experiences.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}<option value="Not sure yet">Not sure yet</option></select>{ideas.filter(name => name !== trip.experience).length > 0 && <div className="selected-ideas"><strong>Also interested in</strong>{ideas.filter(name => name !== trip.experience).map(name => <div className="selected-idea" key={name}><span>{name}</span><button type="button" aria-label={`Remove ${name} from this enquiry`} onClick={() => setIdeas(current => current.filter(idea => idea !== name))}>Remove</button></div>)}</div>}<div className="form-row"><div><label htmlFor="date">Preferred date <span className="optional">(optional)</span></label><input id="date" name="date" type="date" value={trip.date} onChange={updateTrip} /></div><div><label htmlFor="guests">Number of people <span className="optional">(optional)</span></label><input id="guests" name="guests" type="number" min="1" max="1000" placeholder="e.g. 2" value={trip.guests} onChange={updateTrip} /></div></div><label htmlFor="name">Your name <span className="optional">(optional)</span></label><input id="name" name="name" type="text" autoComplete="name" maxLength="100" value={trip.name} onChange={updateTrip} /><label htmlFor="notes">Anything else? <span className="optional">(optional)</span></label><textarea id="notes" name="notes" rows="3" maxLength="1000" placeholder="Ask about transport, timing, accessibility or places to stay" value={trip.notes} onChange={updateTrip} /><button className="button form-submit" type="submit">Continue to WhatsApp</button><p className="form-note">WhatsApp opens in a new tab with your message. Review it, then press Send there.</p></form></section></div>; }
+function Plan() {
+  const [search] = useSearchParams();
+  const selected = search.get('experience') || '';
+  const initialIdeas = [...new Set(search.getAll('idea').filter(validIdea))];
+  const initial = (validIdea(selected) ? selected : initialIdeas[0]) || '';
+  const [ideas, setIdeas] = useState(initialIdeas);
+  const [trip, setTrip] = useState({ experience: initial, date: '', guests: '', name: '', email: '', notes: '' });
+  const [sending, setSending] = useState(false);
+  const [emailStatus, setEmailStatus] = useState(null);
+
+  useEffect(() => {
+    setIdeas(initialIdeas);
+    setTrip(current => ({ ...current, experience: initial }));
+  }, [search.toString()]);
+
+  const updateTrip = event => {
+    setTrip(current => ({ ...current, [event.target.name]: event.target.value }));
+    setEmailStatus(null);
+  };
+
+  const selectedInterests = ideas.filter(name => name !== trip.experience);
+  const toggleIdea = name => {
+    setIdeas(current => current.includes(name) ? current.filter(idea => idea !== name) : [...current, name]);
+    setEmailStatus(null);
+  };
+
+  const sendEnquiry = async event => {
+    event.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setEmailStatus(null);
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...trip, interests: selectedInterests, website: '' })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || 'We could not send your enquiry. Please try again or use WhatsApp.');
+      setEmailStatus({ type: 'success', message: 'Your enquiry has been sent to the El-Shadai team. We’ll reply to the email address you provided.' });
+    } catch (error) {
+      setEmailStatus({ type: 'error', message: error.message || 'We could not send your enquiry. Please try again or use WhatsApp.' });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const continueOnWhatsApp = event => {
+    const form = event.currentTarget.closest('form');
+    if (!form.reportValidity()) return;
+    const lines = [
+      'Hello El-Shadai team, I would like to enquire about a trip with EL-SHADAI COMMUNITY TOURISM.',
+      `Experience: ${trip.experience}`,
+      `Preferred date: ${trip.date || 'Not decided'}`,
+      `Number of people: ${trip.guests || 'Not decided'}`,
+      `Name: ${trip.name.trim()}`,
+      `Email: ${trip.email.trim()}`
+    ];
+    if (selectedInterests.length) lines.push(`Also interested in: ${selectedInterests.join(', ')}`);
+    if (trip.notes.trim()) lines.push(`Message: ${trip.notes.trim()}`);
+    window.open(whatsapp(lines.join('\n')), '_blank', 'noopener,noreferrer');
+  };
+
+  return <div className="plan-page">
+    <PageHeading eyebrow="Plan your visit" title="Let us help you plan." image="/images/gallery/photo-129.webp" imageAlt="Four people together outdoors">Tell us what you have in mind, and ask about availability, prices and arrangements.</PageHeading>
+    <section className="section planning">
+      <div className="planning-intro">
+        <p className="eyebrow">Get in touch</p>
+        <h2>Start a conversation.</h2>
+        <p>Share a few details and our team will get back to you by email. You can also send the same enquiry through WhatsApp.</p>
+        <ol className="planning-steps">
+          <li><span>01</span><div><strong>Tell us your ideas</strong><p>Choose an experience and add any questions.</p></div></li>
+          <li><span>02</span><div><strong>Send your enquiry</strong><p>Our team receives it directly and can reply to your email.</p></div></li>
+          <li><span>03</span><div><strong>Plan together</strong><p>Discuss dates, prices and arrangements with our team.</p></div></li>
+        </ol>
+        <p className="planning-contact"><a href="https://share.google/FVopZ7Z6MjdITDSqE" target="_blank" rel="noopener noreferrer">View our Google listing</a></p>
+        <p className="planning-contact">Prefer to call? <a href="tel:+254797896694">+254 797 896 694</a></p>
+        <p className="planning-contact">Prefer WhatsApp? <a href={whatsapp("Hello El-Shadai team, I would like to ask about EL-SHADAI COMMUNITY TOURISM.")}>Open a WhatsApp chat with us</a>.</p>
+      </div>
+      <form className="trip-form" onSubmit={sendEnquiry}>
+        <label htmlFor="experience">Main experience <span aria-hidden="true">*</span></label>
+        <select id="experience" name="experience" value={trip.experience} onChange={updateTrip} required>
+          <option value="">Choose an experience</option>
+          {experiences.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
+        <fieldset className="interest-picker">
+          <legend>Other experiences you might enjoy <span className="optional">(optional)</span></legend>
+          <div className="interest-options">
+            {experiences.filter(item => item.name !== trip.experience).map(item =>
+              <label className="interest-option" key={item.name}>
+                <input type="checkbox" checked={ideas.includes(item.name)} onChange={() => toggleIdea(item.name)} />
+                <span>{item.name}</span>
+              </label>
+            )}
+          </div>
+        </fieldset>
+        <div className="form-row">
+          <div><label htmlFor="date">Preferred date <span className="optional">(optional)</span></label><input id="date" name="date" type="date" value={trip.date} onChange={updateTrip} /></div>
+          <div><label htmlFor="guests">Number of people <span className="optional">(optional)</span></label><input id="guests" name="guests" type="number" min="1" max="1000" placeholder="e.g. 2" value={trip.guests} onChange={updateTrip} /></div>
+        </div>
+        <div className="form-row">
+          <div><label htmlFor="name">Your name <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autoComplete="name" maxLength="100" value={trip.name} onChange={updateTrip} required /></div>
+          <div><label htmlFor="email">Email address <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autoComplete="email" maxLength="254" value={trip.email} onChange={updateTrip} required /></div>
+        </div>
+        <label htmlFor="notes">Anything else? <span className="optional">(optional)</span></label>
+        <textarea id="notes" name="notes" rows="3" maxLength="1000" placeholder="Ask about transport, timing, accessibility or places to stay" value={trip.notes} onChange={updateTrip} />
+        <div className="website-check" aria-hidden="true"><label htmlFor="website">Leave this field empty</label><input id="website" name="website" type="text" tabIndex="-1" autoComplete="off" /></div>
+        <button className="button form-submit" type="submit" disabled={sending}>{sending ? 'Sending your enquiry…' : 'Send enquiry by email'}</button>
+        <button className="button form-whatsapp" type="button" onClick={continueOnWhatsApp}>Continue on WhatsApp</button>
+        <p className="form-note">Your details will be sent to the El-Shadai team by email so we can respond to your enquiry. WhatsApp opens separately with the same details for you to review.</p>
+        {emailStatus && <p className={`form-status form-status-${emailStatus.type}`} role={emailStatus.type === 'error' ? 'alert' : 'status'}>{emailStatus.message}</p>}
+      </form>
+    </section>
+  </div>;
+}
 function NotFound() { return <section className="section"><p className="eyebrow">Page not found</p><h1>We could not find that page.</h1><p>Return home to explore El-Shadai.</p><Link className="button" to="/">Go to homepage</Link></section>; }
 function Site() { return <Layout><Routes><Route path="/" element={<Home />} /><Route path="/experiences" element={<Experiences />} /><Route path="/about" element={<About />} /><Route path="/gallery" element={<Gallery />} /><Route path="/plan" element={<Plan />} /><Route path="*" element={<NotFound />} /></Routes></Layout>; }
 export default function App() { return <BrowserRouter><Site /></BrowserRouter>; }

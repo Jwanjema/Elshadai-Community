@@ -3,3 +3,18 @@
 .plan-page .planning{gap:8%;padding-top:110px;padding-bottom:110px;background:#163b2b}.plan-page .planning-intro h2{font-size:clamp(45px,4.8vw,70px);max-width:550px}.plan-page .planning-intro>p:not(.eyebrow){color:#edf3e9}.planning-steps{list-style:none;padding:0;margin:44px 0 38px;max-width:530px;border-top:1px solid #ffffff66}.planning-steps li{display:grid;grid-template-columns:48px 1fr;gap:15px;padding:19px 0;border-bottom:1px solid #ffffff66}.planning-steps li>span{color:#edc79a;font-size:12px;letter-spacing:.12em;font-weight:700}.planning-steps strong{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:500}.planning-steps p{margin:7px 0 0;color:#dce8db;font-size:14px;line-height:1.6}
 .plan-page .trip-form{background:#f9f4e9;padding:clamp(28px,3.5vw,50px);box-shadow:14px 14px 0 #ca9b6959}.plan-page .trip-form label{color:#193b2c}.plan-page .trip-form input,.plan-page .trip-form select,.plan-page .trip-form textarea{background-color:#fffdfa;border-color:#8ca194;min-height:49px}.plan-page .form-submit{background:#a3472d;min-height:54px}.plan-page .form-submit:hover{background:#7e3725}
 @media(max-width:800px){.plan-page .page-heading.with-artwork{grid-template-columns:1fr;min-height:0;padding:65px 6% 45px}.plan-page .page-heading-art img{height:auto;aspect-ratio:16/9}.plan-page .planning{padding-top:75px;padding-bottom:85px}.planning-steps{margin-top:30px}.plan-page .trip-form{box-shadow:8px 8px 0 #ca9b6959}}
+
+.plan-page .form-whatsapp{display:block;width:100%;margin-top:12px;background:#163b2b;border:1px solid #163b2b;min-height:52px}
+.plan-page .form-whatsapp:hover{background:#25583f}
+.plan-page .form-submit:disabled{opacity:.72;cursor:wait}
+.plan-page .interest-picker{border:0;padding:0;margin:22px 0 24px;min-width:0}
+.plan-page .interest-picker legend{color:#193b2c;font-weight:650;margin-bottom:12px}
+.plan-page .interest-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.plan-page .interest-option{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid #c2c9bb;background:#fffdfa;cursor:pointer}
+.plan-page .interest-option input{min-height:0;width:16px;height:16px;accent-color:#245a3c;margin:3px 0 0}
+.plan-page .interest-option span{font-size:13px;line-height:1.45}
+.plan-page .form-status{padding:14px 16px;margin:16px 0 0;line-height:1.55}
+.plan-page .form-status-success{background:#e4efdf;color:#163b2b;border-left:4px solid #39804d}
+.plan-page .form-status-error{background:#f8e5df;color:#6c281c;border-left:4px solid #a3472d}
+.plan-page .website-check{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+@media(max-width:540px){.plan-page .interest-options{grid-template-columns:1fr}}
