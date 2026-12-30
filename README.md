@@ -1,6 +1,6 @@
 # Elshadai Community Tourism
 
-React frontend for El-Shadai Community Tourism.
+React frontend for Elshadai Community Tourism.
 
 ## Run locally
 
